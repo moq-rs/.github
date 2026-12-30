@@ -2,7 +2,7 @@
   <a href="https://moq.rs"><img src="https://raw.githubusercontent.com/moq-rs/moq-rs.github.io/master/res/moq-rs-mark.png" alt="moq.rs" height="140"></a>
 </p>
 
-<h1 align="center">Media over QUIC in Sans-I/O and Async Rust</h1>
+<h1 align="center">Media over QUIC in Rust</h1>
 
 <p align="center">
   <a href="https://moq.rs">🌐 Website</a>
