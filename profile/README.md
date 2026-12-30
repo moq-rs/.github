@@ -60,6 +60,32 @@ cargo add moqt
 
 This is an early version. Our interfaces may still change, and so may the drafts.
 
+## Test against our relay
+
+`relay.moq.rs` is an open relay for interop tests, at drafts 22 and 18. It needs no account, and its certificate is from a public authority.
+
+| Transport | URL |
+| --- | --- |
+| QUIC | `moqt://relay.moq.rs:443` |
+| WebTransport | `https://relay.moq.rs:443` |
+
+* **To subscribe**, take the track `date` in the namespace `moq-date`. It has an object each second.
+* **To publish**, take any namespace, with something random in it.
+
+With our own client, in a checkout of [moq](https://github.com/moq-rs/moq) on macOS, over QUIC:
+
+```bash
+cargo run -p examples --example moq_text_client -- --connect-url moqt://relay.moq.rs:443 --ca /etc/ssl/cert.pem
+```
+
+Over WebTransport:
+
+```bash
+cargo run -p examples --example moq_text_client -- --connect-url https://relay.moq.rs:443 --ca /etc/ssl/cert.pem
+```
+
+It is for tests only: everybody can see everything on it, its log keeps the addresses of clients, and it may restart at any time. [More about it](https://moq.rs/#public-relay).
+
 ## Work with us
 
 [Issues](https://github.com/moq-rs/moq/issues) and pull requests are welcome: bug reports, interop with other implementations, performance, and what is [not there yet](https://github.com/moq-rs/moq#what-works). Sans-I/O means you can usually test your change without a network.
