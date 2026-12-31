@@ -35,9 +35,11 @@ Our cores are **Sans-I/O**: pure state machines with no sockets, no tasks, and n
                       MoQ X Apps
            publishers, subscribers, relays
                +<------- moqx ------->+
-               |                      |
-             moqt  <------------->  moqr
-               |                      |
+               |           |          |
+               v           |          v
+             moqt          |        moqr
+               |           |          |
+               |           v          |
                +-------> moqp <-------+
                |
                v
