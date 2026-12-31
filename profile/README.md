@@ -9,14 +9,14 @@
   ·
   <a href="https://docs.rs/moqt">📖 Docs</a>
   ·
-  <a href="https://github.com/moq-rs/moq/tree/master/examples#readme">🎬 Examples</a>
+  <a href="https://github.com/moq-rs/moq/tree/master/moqx#readme">🎬 MoQ X Apps</a>
   ·
   <a href="https://github.com/moq-rs/moq/blob/master/docs/conformance.md">✅ Conformance</a>
 </p>
 
 ---
 
-We build [Media over QUIC Transport](https://datatracker.ietf.org/doc/draft-ietf-moq-transport/) (MOQT) in Rust: the IETF's protocol to publish and subscribe to live media over QUIC and WebTransport. There is an async library for applications, a relay, and the protocol itself. Everything is dual-licensed MIT / Apache-2.0.
+We build [Media over QUIC Transport](https://datatracker.ietf.org/doc/draft-ietf-moq-transport/) (MOQT) in Rust: the IETF's protocol to publish and subscribe to live media over QUIC and WebTransport. Run the clients and servers in **MoQ X Apps**, or build your own with our Rust libraries. Everything is dual-licensed MIT / Apache-2.0.
 
 Our cores are **Sans-I/O**: pure state machines with no sockets, no tasks, and no clock of their own. Bytes and the time go in, bytes and events come out. So a test can let an hour pass at once and repeat exactly what happened, and the async layer is not tied to one runtime or one QUIC library.
 
@@ -24,25 +24,33 @@ Our cores are **Sans-I/O**: pure state machines with no sockets, no tasks, and n
 
 | Crate | | What it is | |
 | --- | --- | --- | --- |
+| [**moqx**](https://github.com/moq-rs/moq/tree/master/moqx#readme) | [![crates.io](https://img.shields.io/crates/v/moqx.svg)](https://crates.io/crates/moqx) | **MoQ X Apps.** Command-line applications and shared utilities | [docs](https://docs.rs/moqx) |
 | [**moqt**](https://github.com/moq-rs/moq/tree/master/moqt#readme) | [![crates.io](https://img.shields.io/crates/v/moqt.svg)](https://crates.io/crates/moqt) | **For applications.** The async layer of MoQ Transport: sessions over QUIC and WebTransport, for clients and servers | [docs](https://docs.rs/moqt) |
 | [**moqr**](https://github.com/moq-rs/moq/tree/master/moqr#readme) | [![crates.io](https://img.shields.io/crates/v/moqr.svg)](https://crates.io/crates/moqr) | **For relays.** Routing, forwarder and cache, Sans-I/O | [docs](https://docs.rs/moqr) |
 | [**moqp**](https://github.com/moq-rs/moq/tree/master/moqp#readme) | [![crates.io](https://img.shields.io/crates/v/moqp.svg)](https://crates.io/crates/moqp) | **The protocol.** Types, codec and session, Sans-I/O | [docs](https://docs.rs/moqp) |
 
-Most programs need only `moqt`:
-
-```bash
-cargo add moqt
-```
+[MoQ X Apps](https://github.com/moq-rs/moq/tree/master/moqx#readme) includes a date server, a text client, a [chat client](https://github.com/moq-rs/moq/tree/master/moqx#the-chat), a relay and an [interop client](https://github.com/moq-rs/moq/tree/master/moqx#interop-client) for testing relays.
 
 ```text
-        your application          your relay
+                      MoQ X Apps
+           publishers, subscribers, relays
+               +<------- moqx ------->+
                |                      |
              moqt  <------------->  moqr
                |                      |
                +-------> moqp <-------+
                |
+               v
    runtime: tokio, smol, or your own
    transport: QUIC or WebTransport on quinn or quiche, or your own
+```
+
+From the root of [moq](https://github.com/moq-rs/moq), build all five apps with `cargo build -p moqx --bins` or install them locally with `cargo install --path moqx`.
+
+To build your own application, start with the async library.
+
+```bash
+cargo add moqt
 ```
 
 ## What works
@@ -75,13 +83,13 @@ This is an early version. Our interfaces may still change, and so may the drafts
 With our own client, in a checkout of [moq](https://github.com/moq-rs/moq) on macOS, over QUIC:
 
 ```bash
-cargo run -p examples --example moq_text_client -- --connect-url moqt://relay.moq.rs:443 --ca /etc/ssl/cert.pem
+cargo run -p moqx --bin moq_text_client -- --connect-url moqt://relay.moq.rs:443 --ca /etc/ssl/cert.pem
 ```
 
 Over WebTransport:
 
 ```bash
-cargo run -p examples --example moq_text_client -- --connect-url https://relay.moq.rs:443 --ca /etc/ssl/cert.pem
+cargo run -p moqx --bin moq_text_client -- --connect-url https://relay.moq.rs:443 --ca /etc/ssl/cert.pem
 ```
 
 It is for tests only: everybody can see everything on it, its log keeps the addresses of clients, and it may restart at any time. [More about it](https://moq.rs/#public-relay).
