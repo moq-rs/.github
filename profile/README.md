@@ -42,7 +42,7 @@ cargo add moqt
                +-------> moqp <-------+
                |
    runtime: tokio, smol, or your own
-   transport: QUIC or WebTransport, on quinn or on Cloudflare's quiche
+   transport: QUIC or WebTransport on quinn or quiche, or your own
 ```
 
 ## What works
