@@ -25,9 +25,9 @@ Our cores are **Sans-I/O**: pure state machines with no sockets, no tasks, and n
 | Crate | | What it is | |
 | --- | --- | --- | --- |
 | [**moqx**](https://github.com/moq-rs/moq/tree/master/moqx#readme) | [![crates.io](https://img.shields.io/crates/v/moqx.svg)](https://crates.io/crates/moqx) | **MoQ X Apps.** Command-line applications and shared utilities | [docs](https://docs.rs/moqx) |
-| [**moqt**](https://github.com/moq-rs/moq/tree/master/moqt#readme) | [![crates.io](https://img.shields.io/crates/v/moqt.svg)](https://crates.io/crates/moqt) | **For applications.** The async layer of MoQ Transport: sessions over QUIC and WebTransport, for clients and servers | [docs](https://docs.rs/moqt) |
-| [**moqr**](https://github.com/moq-rs/moq/tree/master/moqr#readme) | [![crates.io](https://img.shields.io/crates/v/moqr.svg)](https://crates.io/crates/moqr) | **For relays.** Routing, forwarder and cache, Sans-I/O | [docs](https://docs.rs/moqr) |
-| [**moqp**](https://github.com/moq-rs/moq/tree/master/moqp#readme) | [![crates.io](https://img.shields.io/crates/v/moqp.svg)](https://crates.io/crates/moqp) | **The protocol.** Types, codec and session, Sans-I/O | [docs](https://docs.rs/moqp) |
+| [**moqt**](https://github.com/moq-rs/moq/tree/master/moqt#readme) | [![crates.io](https://img.shields.io/crates/v/moqt.svg)](https://crates.io/crates/moqt) | **For applications.** Async library for sessions over QUIC and WebTransport, for clients and servers | [docs](https://docs.rs/moqt) |
+| [**moqr**](https://github.com/moq-rs/moq/tree/master/moqr#readme) | [![crates.io](https://img.shields.io/crates/v/moqr.svg)](https://crates.io/crates/moqr) | **For relays.** Routing, forwarder and cache, as a Sans-I/O library | [docs](https://docs.rs/moqr) |
+| [**moqp**](https://github.com/moq-rs/moq/tree/master/moqp#readme) | [![crates.io](https://img.shields.io/crates/v/moqp.svg)](https://crates.io/crates/moqp) | **The protocol.** Types, codec and session, as a Sans-I/O library | [docs](https://docs.rs/moqp) |
 
 [MoQ X Apps](https://github.com/moq-rs/moq/tree/master/moqx#readme) includes a date server, a text client, a [chat client](https://github.com/moq-rs/moq/tree/master/moqx#the-chat), a relay and an [interop client](https://github.com/moq-rs/moq/tree/master/moqx#interop-client) for testing relays.
 
@@ -35,11 +35,9 @@ Our cores are **Sans-I/O**: pure state machines with no sockets, no tasks, and n
                       MoQ X Apps
            publishers, subscribers, relays
                +<------- moqx ------->+
-               |           |          |
-               v           |          v
-             moqt          |        moqr
-               |           |          |
-               |           v          |
+               |                      |
+             moqt                   moqr
+               |                      |
                +-------> moqp <-------+
                |
                v
